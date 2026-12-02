@@ -423,6 +423,10 @@ blockquote blockquote,
 }
 
 /* Prevent wide content from overflowing on small screens */
+html,
+body {
+  overflow-x: clip;
+}
 .article-copy,
 .article-copy *:not(pre):not(pre *) {
   max-width: 100%;
@@ -436,14 +440,85 @@ blockquote blockquote,
   word-break: break-word;
 }
 .article-copy > *,
-.article-copy table,
 .article-copy figure {
   min-width: 0;
   max-width: 100%;
 }
-.article-copy table {
+.article-copy table.tr-caption-container {
+  width: auto;
+  max-width: 100%;
+  table-layout: auto;
+}
+.article-copy table:not(.tr-caption-container) {
+  display: block;
   width: 100%;
-  table-layout: fixed;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-collapse: collapse;
+}
+.article-copy .article-table-container {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 1.5rem 0;
+}
+.article-copy .article-table-container[data-scrollable="true"]::before {
+  content: "Scroll horizontally to view table →";
+  display: block;
+  margin-bottom: 0.4rem;
+  text-align: right;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #f97316;
+}
+.dark .article-copy .article-table-container[data-scrollable="true"]::before {
+  color: #fb923c;
+}
+.article-copy .article-table-scroll {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 0;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(161, 161, 170, 0.55) transparent;
+}
+.article-copy .article-table-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+.article-copy .article-table-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.article-copy .article-table-scroll::-webkit-scrollbar-thumb {
+  background: rgba(161, 161, 170, 0.55);
+  border-radius: 9999px;
+}
+.article-copy .article-table-scroll > table {
+  display: table;
+  width: 100%;
+  min-width: 100%;
+  max-width: none;
+  table-layout: auto;
+  border-collapse: collapse;
+  overflow-x: visible;
+  margin: 0;
+}
+.article-copy .article-table-scroll > table,
+.article-copy .article-table-scroll thead,
+.article-copy .article-table-scroll tbody,
+.article-copy .article-table-scroll tfoot,
+.article-copy .article-table-scroll tr,
+.article-copy .article-table-scroll th,
+.article-copy .article-table-scroll td {
+  max-width: none;
+}
+.article-copy .article-table-scroll th,
+.article-copy .article-table-scroll td {
+  overflow-wrap: break-word;
+  word-break: normal;
 }
 .dark .article-copy table,
 .dark .article-copy th,

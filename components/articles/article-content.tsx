@@ -49,6 +49,58 @@ export function ArticleContent({ cover, html, title }: ArticleContentProps) {
         frame.style.maxWidth = "100%";
       }
     });
+
+    const scrollWrappers: HTMLDivElement[] = [];
+    root.querySelectorAll<HTMLTableElement>("table").forEach((table) => {
+      if (table.classList.contains("tr-caption-container")) return;
+      if (table.closest(".article-table-scroll")) return;
+      if (table.parentElement?.closest("table")) return;
+
+      const maxCols = Array.from(table.rows).reduce(
+        (max, row) => Math.max(max, row.cells.length),
+        0,
+      );
+      const textLen = (table.textContent ?? "").trim().length;
+      if (maxCols >= 3 && textLen > maxCols * 25 && !table.style.minWidth) {
+        table.style.minWidth = `${Math.min(maxCols * 165, 960)}px`;
+      }
+
+      const container = document.createElement("div");
+      container.className = "article-table-container";
+
+      const scrollWrapper = document.createElement("div");
+      scrollWrapper.className = "article-table-scroll";
+
+      table.parentNode?.insertBefore(container, table);
+      scrollWrapper.appendChild(table);
+      container.appendChild(scrollWrapper);
+      scrollWrappers.push(scrollWrapper);
+    });
+
+    const updateScrollState = () => {
+      scrollWrappers.forEach((scrollEl) => {
+        const container = scrollEl.parentElement;
+        if (!container) return;
+        const isScrollable = scrollEl.scrollWidth > scrollEl.clientWidth + 1;
+        container.dataset.scrollable = isScrollable ? "true" : "false";
+      });
+    };
+
+    updateScrollState();
+
+    let resizeObserver: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== "undefined" && scrollWrappers.length > 0) {
+      resizeObserver = new ResizeObserver(updateScrollState);
+      resizeObserver.observe(root);
+      scrollWrappers.forEach((el) => resizeObserver?.observe(el));
+    } else {
+      window.addEventListener("resize", updateScrollState);
+    }
+
+    return () => {
+      resizeObserver?.disconnect();
+      window.removeEventListener("resize", updateScrollState);
+    };
   }, [html]);
 
   return (

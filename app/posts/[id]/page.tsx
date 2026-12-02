@@ -48,13 +48,13 @@ export default async function Post({
     author: { "@type": "Person", name: article.author.name },
   };
   return (
-    <main className="mx-auto max-w-6xl px-4 py-9 sm:px-6">
+    <main className="mx-auto max-w-6xl overflow-x-clip px-4 py-9 sm:px-6">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <div className="grid gap-10 lg:grid-cols-[minmax(0,720px)_250px]">
-        <article>
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,720px)_250px]">
+        <article className="min-w-0">
           <div className="flex flex-col gap-2 md:flex-row md:justify-between">
             <p className="text-[10px] font-bold uppercase tracking-wider text-orange-500">
               {article.labels.slice(0, 3).join(" · ")}
@@ -129,7 +129,7 @@ export default async function Post({
             </button>
           </section>
         </article>
-        <aside className="h-fit space-y-5 lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto lg:overscroll-contain">
+        <aside className="min-w-0 h-fit space-y-5 lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto lg:overscroll-contain">
           <div className="paper rounded-2xl p-5">
             <div className="flex items-center gap-2">
               <BookOpen className="size-5" />
