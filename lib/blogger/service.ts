@@ -65,8 +65,18 @@ const categoryRules = [
     sources: ["legacy", "teknoblog"] as BlogSource[],
   },
   {
+    slug: "graphics-design",
+    label: "Graphics Design",
+    sources: ["legacy", "teknoblog"] as BlogSource[],
+  },
+  {
     slug: "hiburan",
     label: "Hiburan",
+    sources: ["legacy", "teknoblog"] as BlogSource[],
+  },
+  {
+    slug: "hobi-dan-keperawatan",
+    label: "Hobi dan Keperawatan",
     sources: ["legacy", "teknoblog"] as BlogSource[],
   },
   {
@@ -85,8 +95,28 @@ const categoryRules = [
     sources: ["miniblog"] as BlogSource[],
   },
   {
+    slug: "lingustik",
+    label: "Lingustik",
+    sources: ["legacy", "teknoblog"] as BlogSource[],
+  },
+  {
+    slug: "musik",
+    label: "Musik",
+    sources: ["legacy", "teknoblog"] as BlogSource[],
+  },
+  {
     slug: "olahraga",
     label: "Olahraga",
+    sources: ["legacy", "teknoblog"] as BlogSource[],
+  },
+  {
+    slug: "politik",
+    label: "Politik",
+    sources: ["legacy", "teknoblog"] as BlogSource[],
+  },
+  {
+    slug: "properti",
+    label: "Properti",
     sources: ["legacy", "teknoblog"] as BlogSource[],
   },
   {
@@ -118,6 +148,26 @@ const categoryRules = [
     slug: "tekno",
     label: "Tekno",
     sources: ["legacy", "teknoblog"] as BlogSource[],
+  },
+  {
+    slug: "terjemahan-bahasa",
+    label: "Terjemahan Bahasa",
+    sources: ["miniblog"] as BlogSource[],
+  },
+  {
+    slug: "tutorial-dan-tips",
+    label: "Tutorial dan Tips",
+    sources: ["miniblog"] as BlogSource[],
+  },
+  {
+    slug: "tutorial",
+    label: "Tutorial (Blogs)",
+    sources: ["legacy", "teknoblog"] as BlogSource[],
+  },
+  {
+    slug: "ucapan-dan-gambar",
+    label: "Ucapan dan Gambar",
+    sources: ["miniblog"] as BlogSource[],
   },
   {
     slug: "umum-dan-lain-lain",
