@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "Blogs",
 };
 
-export const revalidate = 21600;
+export const revalidate = 28800;
 
 export default async function BlogsPage() {
   const articles = await getArticles();

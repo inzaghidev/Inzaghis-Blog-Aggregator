@@ -10,7 +10,7 @@ import { ArticleViewCount } from "@/components/articles/article-view-count";
 import { ArticleContent } from "../../../components/articles/article-content";
 import { formatDate, randomItems } from "@/lib/utils";
 
-export const revalidate = 21600;
+export const revalidate = 28800;
 
 export async function generateMetadata({
   params,

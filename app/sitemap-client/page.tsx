@@ -1,7 +1,7 @@
 import { getSitemapPageArticles } from "@/lib/blogger/service";
 import { SitemapClient } from "./sitemap-client";
 
-export const revalidate = 21600;
+export const revalidate = 28800;
 
 export const metadata = {
   title: "Sitemap - All Blog Posts",

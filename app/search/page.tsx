@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "Search",
 };
 
-export const revalidate = 21600;
+export const revalidate = 28800;
 
 export default async function SearchPage({
   searchParams,
