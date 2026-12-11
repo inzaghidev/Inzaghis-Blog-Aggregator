@@ -472,7 +472,7 @@ const getCachedSitemapPageArticles = unstable_cache(
       .sort((a, b) => +new Date(b.published) - +new Date(a.published));
   },
   ["sitemap-page-articles"],
-  { revalidate: 7200, tags: ["articles"] },
+  { revalidate: 28800, tags: ["articles"] },
 );
 
 export async function getSitemapPageArticles(): Promise<Article[]> {
@@ -558,7 +558,7 @@ const getCachedArticle = unstable_cache(
     return undefined;
   },
   ["article-by-id"],
-  { revalidate: 3600 },
+  { revalidate: 28800 },
 );
 export async function getBlogs(): Promise<Blog[]> {
   const blogIds = ids();
