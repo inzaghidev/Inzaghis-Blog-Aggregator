@@ -5,6 +5,7 @@ import { BookOpen, Calendar, Share2 } from "lucide-react";
 import { getArticle, getArticles } from "@/lib/blogger/service";
 import { ArticleCard } from "@/components/articles/article-card";
 import { ArticleOutline } from "@/components/articles/article-outline";
+import { MobileArticleOutline } from "@/components/articles/mobile-article-outline";
 import { ShareButtons } from "@/components/articles/share-buttons";
 import { ArticleViewCount } from "@/components/articles/article-view-count";
 import { ArticleContent } from "../../../components/articles/article-content";
@@ -130,7 +131,7 @@ export default async function Post({
           </section>
         </article>
         <aside className="min-w-0 h-fit space-y-5 lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto lg:overscroll-contain">
-          <div className="paper rounded-2xl p-5">
+          <div className="paper hidden rounded-2xl p-5 lg:block">
             <div className="flex items-center gap-2">
               <BookOpen className="size-5" />
               <h2 className="text-md font-bold tracking-wide">
@@ -148,6 +149,7 @@ export default async function Post({
           </div>
         </aside>
       </div>
+      <MobileArticleOutline html={article.content} />
       <section className="mt-16">
         <h2 className="text-2xl font-bold tracking-tight">Other Articles</h2>
         <div className="mt-5 grid gap-5 sm:grid-cols-3">

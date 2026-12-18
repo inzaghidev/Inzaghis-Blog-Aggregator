@@ -8,9 +8,10 @@ import {
 
 interface ArticleOutlineProps {
   html: string;
+  onNavigate?: () => void;
 }
 
-export function ArticleOutline({ html }: ArticleOutlineProps) {
+export function ArticleOutline({ html, onNavigate }: ArticleOutlineProps) {
   const [headings, setHeadings] = useState<ArticleHeading[] | null>(null);
   const [activeId, setActiveId] = useState<string | null>(null);
   const navRef = useRef<HTMLElement>(null);
@@ -110,6 +111,7 @@ export function ArticleOutline({ html }: ArticleOutlineProps) {
               aria-label={`Go to heading: ${heading.text}`}
               data-outline-id={heading.id}
               aria-current={activeId === heading.id ? "location" : undefined}
+              onClick={onNavigate}
               className={`flex min-w-0 items-start gap-2 rounded-md px-2 py-1.5 text-xs transition-colors hover:bg-zinc-100 dark:hover:bg-zinc-800 ${
                 activeId === heading.id
                   ? "font-semibold text-orange-600 dark:text-orange-400"
