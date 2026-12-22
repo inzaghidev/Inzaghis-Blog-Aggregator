@@ -9,6 +9,7 @@ export type Article = {
   published: string;
   updated?: string;
   url: string;
+  originalUrl?: string;
   cover: string;
   labels: string[];
   author: { name: string; profileId?: string; avatar?: string; bio?: string };

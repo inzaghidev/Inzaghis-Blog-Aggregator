@@ -236,9 +236,7 @@ const api = async (
     try {
       const response = await fetch(
         url,
-        revalidateSeconds
-          ? { next: { revalidate: revalidateSeconds } }
-          : { cache: "no-store" },
+        { next: { revalidate: revalidateSeconds ?? 28800 } },
       );
       if (response.ok) return response.json();
       const retryable = response.status === 429 || response.status >= 500;
@@ -259,7 +257,7 @@ const api = async (
 
 const safeApi = async (path: string): Promise<any> => {
   try {
-    return await api(path);
+    return await api(path, 2, 28800);
   } catch {
     return null;
   }
@@ -418,6 +416,7 @@ const normalize = (
     published: post.published,
     updated: post.updated,
     url: `/posts/${post.id}`,
+    originalUrl: typeof post.url === "string" ? post.url : undefined,
     cover,
     labels: post.labels || ["No Category"],
     author: {
@@ -492,29 +491,32 @@ export async function getSitemapPageArticles(): Promise<Article[]> {
   }));
 }
 
-export async function getSitemapArticles(): Promise<Article[]> {
-  const blogIds = ids();
-  if (!blogIds.length) {
-    throw new Error("Blogger blog IDs are required to generate the sitemap");
-  }
+const getCachedSitemapArticles = unstable_cache(
+  async (): Promise<Article[]> => {
+    const blogIds = ids();
+    if (!blogIds.length) {
+      throw new Error("Blogger blog IDs are required to generate the sitemap");
+    }
 
-  const groups = await Promise.all(
-    blogIds.map((id, i) =>
-      fetchBlogPosts(id, i, {
-        maxResults: Number.POSITIVE_INFINITY,
-        revalidateSeconds: 7200,
-        strict: true,
-      }),
-    ),
-  );
-  const articles = groups
-    .flat()
-    .sort((a, b) => +new Date(b.published) - +new Date(a.published));
-  const viewCounts = await getViewCounts(articles);
-  return articles.map((article) => ({
-    ...article,
-    views: viewCounts.get(article.id) ?? 0,
-  }));
+    const groups = await Promise.all(
+      blogIds.map((id, i) =>
+        fetchBlogPosts(id, i, {
+          maxResults: Number.POSITIVE_INFINITY,
+          revalidateSeconds: 28800,
+          strict: true,
+        }),
+      ),
+    );
+    return groups
+      .flat()
+      .sort((a, b) => +new Date(b.published) - +new Date(a.published));
+  },
+  ["sitemap-all-articles"],
+  { revalidate: 28800, tags: ["articles", "sitemap"] },
+);
+
+export async function getSitemapArticles(): Promise<Article[]> {
+  return getCachedSitemapArticles();
 }
 
 export async function getArticles(query?: string): Promise<Article[]> {
@@ -532,6 +534,13 @@ export async function getArticles(query?: string): Promise<Article[]> {
     ...article,
     views: viewCounts.get(article.id) ?? article.views ?? 0,
   }));
+}
+
+export async function getFeedArticles(): Promise<Article[]> {
+  if (!listCache || Date.now() - listCache.at > LIST_CACHE_TTL) {
+    listCache = { articles: await getCachedAllArticles(), at: Date.now() };
+  }
+  return listCache.articles;
 }
 export async function getArticle(id: string): Promise<Article | undefined> {
   if (id.startsWith("demo-")) return mockArticles.find((a) => a.id === id);

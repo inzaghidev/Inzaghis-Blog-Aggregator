@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   getArticleHeadings,
   type ArticleHeading,
@@ -12,16 +12,12 @@ interface ArticleOutlineProps {
 }
 
 export function ArticleOutline({ html, onNavigate }: ArticleOutlineProps) {
-  const [headings, setHeadings] = useState<ArticleHeading[] | null>(null);
+  const headings = useMemo(() => {
+    const parsed = new DOMParser().parseFromString(html, "text/html");
+    return getArticleHeadings(parsed.body).filter((heading) => heading.text);
+  }, [html]);
   const [activeId, setActiveId] = useState<string | null>(null);
   const navRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const parsed = new DOMParser().parseFromString(html, "text/html");
-    setHeadings(
-      getArticleHeadings(parsed.body).filter((heading) => heading.text),
-    );
-  }, [html]);
 
   useEffect(() => {
     if (!headings?.length) return;

@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   title: "About Us | Inzaghi's Blog Aggregator",
   description:
     "Inzaghi's Blog adalah Platform Blogging sebagai tempat untuk berbagi Ilmu Pengetahuan seperti Teknologi, Sains, Tips dan Tutorial, Berita, dan lain-lain.",
+  alternates: { canonical: "/about" },
 };
 
 const blogEcosystem = [

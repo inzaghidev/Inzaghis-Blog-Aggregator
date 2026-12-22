@@ -52,7 +52,7 @@ export function Footer() {
             rel="noopener noreferrer"
             className="font-semibold text-green-700 dark:text-green-300 hover:text-green-900 hover:dark:text-green-100"
           >
-            Linktree Inzaghi's Group
+            Linktree Inzaghi&apos;s Group
           </Link>
           <Link
             href="https://inzatech.netlify.app"

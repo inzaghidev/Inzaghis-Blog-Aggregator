@@ -111,12 +111,12 @@ export async function Sidebar() {
           </h2>
         </div>
         <p className="mt-2 text-xs leading-relaxed text-orange-100">
-          Untuk melihat Blog kami seperti Inzaghi's Blog Legacy, Teknoblog, dan
+          Untuk melihat Blog kami seperti Inzaghi&apos;s Blog Legacy, Teknoblog, dan
           Miniblog dengan Platform Blogger (Blogspot), silakan klik pada Link
           berikut ini.
         </p>
         <br className="my-1 block border-zinc-200 dark:border-zinc-700" />
-        <label className="mt-3 text-sm font-bold">Inzaghi's Blog Legacy</label>
+        <label className="mt-3 text-sm font-bold">Inzaghi&apos;s Blog Legacy</label>
         <br className="my-1 block border-zinc-200 dark:border-zinc-700" />
         <Link
           href="https://inzaghiposuma.blogspot.com"

@@ -5,6 +5,7 @@ export const revalidate = 28800;
 
 export const metadata = {
   title: "Sitemap - All Blog Posts",
+  robots: { index: false, follow: true },
   description:
     "Browse all posts from Inzaghi's Blog Legacy, Teknoblog, and Miniblog. Find articles about technology, campus life, coding, and more.",
   keywords: [

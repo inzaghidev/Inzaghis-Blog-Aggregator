@@ -11,7 +11,7 @@ import {
   SearchSlash,
   Sun,
 } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 
 const blogLinks = [
@@ -31,6 +31,15 @@ export function Header() {
   const desktopSearchRef = useRef<HTMLInputElement>(null);
   const mobileSearchRef = useRef<HTMLInputElement>(null);
 
+  const focusSearch = useCallback(() => {
+    if (window.matchMedia("(min-width: 768px)").matches) {
+      desktopSearchRef.current?.focus();
+    } else {
+      setMobileSearch(true);
+      requestAnimationFrame(() => mobileSearchRef.current?.focus());
+    }
+  }, []);
+
   useEffect(() => {
     const savedTheme = window.localStorage.getItem("theme");
     const prefersDark = window.matchMedia(
@@ -43,17 +52,23 @@ export function Header() {
           ? false
           : prefersDark;
 
-    setDark(isDark);
-    if (isDark) {
-      document.documentElement.classList.add("dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-    }
+    const frame = requestAnimationFrame(() => {
+      setDark(isDark);
+      if (isDark) {
+        document.documentElement.classList.add("dark");
+      } else {
+        document.documentElement.classList.remove("dark");
+      }
+    });
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    setQuery(params.get("q") ?? "");
+    const frame = requestAnimationFrame(() =>
+      setQuery(params.get("q") ?? ""),
+    );
+    return () => cancelAnimationFrame(frame);
   }, [pathname]);
 
   useEffect(() => {
@@ -74,8 +89,7 @@ export function Header() {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [focusSearch]);
 
   const toggle = () => {
     const nextTheme = !dark;
@@ -87,15 +101,6 @@ export function Header() {
     } else {
       document.documentElement.classList.remove("dark");
       window.localStorage.setItem("theme", "light");
-    }
-  };
-
-  const focusSearch = () => {
-    if (window.matchMedia("(min-width: 768px)").matches) {
-      desktopSearchRef.current?.focus();
-    } else {
-      setMobileSearch(true);
-      requestAnimationFrame(() => mobileSearchRef.current?.focus());
     }
   };
 

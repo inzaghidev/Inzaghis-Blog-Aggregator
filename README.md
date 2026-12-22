@@ -6,11 +6,11 @@ A premium multi-blog developer publication built with Next.js 15, React 19, Type
 
 Light Mode :
 
-![Inzaghi's Blog Homepage (Light Mode)](./public/images/inzaghis-blog-aggregator-light-home-202608.png)
+![Inzaghi's Blog Homepage (Light Mode)](./public/images/inzaghis-blog-aggregator-light-home-202611.png)
 
 Dark Mode :
 
-![Inzaghi's Blog Homepage (Dark Mode)](./public/images/inzaghis-blog-aggregator-dark-home-202608.png)
+![Inzaghi's Blog Homepage (Dark Mode)](./public/images/inzaghis-blog-aggregator-dark-home-202611.png)
 
 ## Included
 

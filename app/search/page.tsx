@@ -4,6 +4,7 @@ import { SearchClient } from "./search-client";
 
 export const metadata: Metadata = {
   title: "Search",
+  robots: { index: false, follow: true },
 };
 
 export const revalidate = 28800;

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
@@ -13,10 +13,6 @@ export const metadata: Metadata = {
   },
   description:
     "An Inzaghi's Blog Aggregator that aggregates content from Inzaghi's Blog Legacy, Teknoblog and Miniblog.",
-  viewport: {
-    width: "device-width",
-    initialScale: 1,
-  },
   icons: {
     icon: "/icons/inzaghis-blog-36x36.png",
     shortcut: "/icons/inzaghis-blog-36x36.png",
@@ -48,6 +44,11 @@ export const metadata: Metadata = {
   verification: {
     google: "0U4PwP14dUkc0abyH0LHWr1H2_z0dlGpcR_tgM0K5ks",
   },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
 };
 export default function RootLayout({
   children,

@@ -76,14 +76,14 @@ export default async function Home() {
       <section className="paper mt-16 rounded-2xl p-7 sm:p-10">
         <div className="max-w-xl">
           <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-500">
-            <Sparkles className="size-4" /> A Blog Aggregator for Inzaghi's Blog
+            <Sparkles className="size-4" /> A Blog Aggregator for Inzaghi&apos;s Blog
           </p>
           <h2 className="mt-3 text-3xl font-extrabold tracking-tight">
-            Inzaghi's Blog Aggregator, from Inzaghi's Group (InzaTech).
+            Inzaghi&apos;s Blog Aggregator, from Inzaghi&apos;s Group (InzaTech).
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-zinc-500">
-            Inzaghi's Blog merupakan Platform Blogging sebagai tempat untuk
-            berbagi Ilmu Pengetahuan, terutama seputar IT. Inzaghi's Blog lebih
+            Inzaghi&apos;s Blog merupakan Platform Blogging sebagai tempat untuk
+            berbagi Ilmu Pengetahuan, terutama seputar IT. Inzaghi&apos;s Blog lebih
             menggunakan Platform Blogger, agar lebih mudah dan praktis. Adapun
             Blog yang tersedia adalah IB Legacy (Blog Lama), Teknoblog (Blog
             Baru), dan Miniblog (Blog Baru untuk Microblogging).

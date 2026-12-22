@@ -1,5 +1,24 @@
 import { getArticles } from "@/lib/blogger/service";
 import { ArticleList } from "@/components/articles/article-list";
+import type { Metadata } from "next";
+
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<{ q?: string }>;
+}): Promise<Metadata> {
+  const q = (await searchParams).q?.trim();
+  return q
+    ? {
+        title: `Search: ${q}`,
+        robots: { index: false, follow: true },
+        alternates: { canonical: "/articles" },
+      }
+    : {
+        title: "All Posts",
+        alternates: { canonical: "/articles" },
+      };
+}
 export default async function Articles({
   searchParams,
 }: {

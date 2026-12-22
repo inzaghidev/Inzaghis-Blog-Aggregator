@@ -24,7 +24,15 @@ export async function generateMetadata({
         title: article.title,
         description: article.excerpt,
         alternates: { canonical: article.url },
-        openGraph: { images: [article.cover] },
+        openGraph: {
+          type: "article",
+          title: article.title,
+          description: article.excerpt,
+          publishedTime: article.published,
+          modifiedTime: article.updated || article.published,
+          authors: [article.author.name],
+          images: [article.cover],
+        },
       }
     : {};
 }
@@ -43,10 +51,23 @@ export default async function Post({
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
+    "@id": `${process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"}${article.url}`,
+    url: `${process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"}${article.url}`,
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `${process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"}${article.url}`,
+    },
     headline: article.title,
+    description: article.excerpt,
+    articleBody: article.content.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim(),
     datePublished: article.published,
+    dateModified: article.updated || article.published,
     image: article.cover,
     author: { "@type": "Person", name: article.author.name },
+    publisher: {
+      "@type": "Organization",
+      name: "Inzaghi's Blog",
+    },
   };
   return (
     <main className="mx-auto max-w-6xl overflow-x-clip px-4 py-9 sm:px-6">
@@ -61,7 +82,9 @@ export default async function Post({
               {article.labels.slice(0, 3).join(" · ")}
             </p>
             <Link
-              href={article.url}
+              href={article.originalUrl || article.url}
+              target={article.originalUrl ? "_blank" : undefined}
+              rel={article.originalUrl ? "noopener noreferrer" : undefined}
               className="flex rounded-lg bg-orange-400 gap-3 px-4 py-2 mr-auto md:mr-0! min-w-0 items-center active:scale-95 transition-all duration-200 text-xs text-white hover:bg-orange-500! hover:text-white"
             >
               Original Post

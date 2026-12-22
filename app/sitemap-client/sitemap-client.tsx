@@ -77,15 +77,6 @@ export function SitemapClient({
   const remaining = filteredArticles.length - visibleArticles.length;
 
   useEffect(() => {
-    setFilter("all");
-    setVisibleCount(BATCH_SIZE);
-  }, []);
-
-  useEffect(() => {
-    setVisibleCount(BATCH_SIZE);
-  }, [filter]);
-
-  useEffect(() => {
     if (!hasMore || !loadMoreRef.current) return;
     const observer = new IntersectionObserver(
       (entries) => {

@@ -5,6 +5,7 @@ import { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Our Blogs | Inzaghi's Blog Aggregator",
   description: "List of all blogs associated with Inzaghi Posuma.",
+  alternates: { canonical: "/blog-lists" },
 };
 
 const blogs = [
@@ -45,8 +46,8 @@ export default function BlogListsPage() {
           Our Blogs
         </h1>
         <p className="mt-4 text-zinc-500 dark:text-zinc-400">
-          Inzaghi's Blog merupakan Platform Blogging sebagai tempat untuk
-          berbagi Ilmu Pengetahuan, terutama seputar IT. Inzaghi's Blog lebih
+          Inzaghi&apos;s Blog merupakan Platform Blogging sebagai tempat untuk
+          berbagi Ilmu Pengetahuan, terutama seputar IT. Inzaghi&apos;s Blog lebih
           menggunakan Platform Blogger, agar lebih mudah dan praktis.
         </p>
       </div>

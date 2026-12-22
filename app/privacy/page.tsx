@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
+  alternates: { canonical: "/privacy" },
 };
 
 export default function PrivacyPolicyPage() {
@@ -15,7 +16,7 @@ export default function PrivacyPolicyPage() {
           Privacy Policy
         </h1>
         <p className="mt-3 text-sm text-zinc-500 dark:text-zinc-400">
-          This policy explains how Inzaghi's Blog Aggregator handles your
+          This policy explains how Inzaghi&apos;s Blog Aggregator handles your
           information.
         </p>
       </header>
@@ -24,7 +25,7 @@ export default function PrivacyPolicyPage() {
         <section className="paper rounded-2xl p-6">
           <h2 className="text-lg font-bold">1. Information We Collect</h2>
           <p className="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
-            We aggregate publicly available blog posts from Inzaghi's Blog
+            We aggregate publicly available blog posts from Inzaghi&apos;s Blog
             Legacy, Teknoblog, and Miniblog. We do not require an account, and
             we do not collect personal data such as your name, email address, or
             payment details to read or browse content.
@@ -44,7 +45,7 @@ export default function PrivacyPolicyPage() {
         <section className="paper rounded-2xl p-6">
           <h2 className="text-lg font-bold">3. Cookies & Local Storage</h2>
           <p className="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
-            We use your browser's local storage to remember your theme
+            We use your browser&apos;s local storage to remember your theme
             preference (light or dark mode). We do not use advertising or
             tracking cookies.
           </p>
@@ -63,7 +64,7 @@ export default function PrivacyPolicyPage() {
           <h2 className="text-lg font-bold">5. Your Choices</h2>
           <p className="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
             You may clear your theme preference at any time by clearing your
-            browser's local storage. For any questions about this policy, please
+            browser&apos;s local storage. For any questions about this policy, please
             contact us through the GitHub repository.
           </p>
         </section>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Disclaimer & Terms of Service",
+  alternates: { canonical: "/disclaimer" },
 };
 
 export default function DisclaimerPage() {
@@ -23,7 +24,7 @@ export default function DisclaimerPage() {
         <section className="paper rounded-2xl p-6">
           <h2 className="text-lg font-bold">1. Acceptance of Terms</h2>
           <p className="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
-            By accessing or using Inzaghi's Blog Aggregator, you agree to be
+            By accessing or using Inzaghi&apos;s Blog Aggregator, you agree to be
             bound by these Terms of Service. If you do not agree with any part
             of these terms, please do not use this website.
           </p>

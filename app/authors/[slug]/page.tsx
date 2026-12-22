@@ -3,8 +3,29 @@ import { ArticleCard } from "@/components/articles/article-card";
 import { randomItems } from "@/lib/utils";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 
 export const revalidate = 28800;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const slug = decodeURIComponent((await params).slug);
+  const articles = await getArticles();
+  const name = articles.find(
+    (article) =>
+      normalizeAuthorSlug(article.author.name) === normalizeAuthorSlug(slug),
+  )?.author.name;
+  return name
+    ? {
+        title: `${name} - Author`,
+        description: `Articles written by ${name} on Inzaghi's Blog Aggregator.`,
+        alternates: { canonical: `/authors/${slug}` },
+      }
+    : { robots: { index: false, follow: false } };
+}
 
 const normalizeAuthorSlug = (value: string) =>
   value.toLowerCase().trim().replace(/\s+/g, "-");
