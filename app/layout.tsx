@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import "./uielements.css";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 
