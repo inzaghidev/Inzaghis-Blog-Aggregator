@@ -25,25 +25,46 @@ export function Footer() {
           </span>
         </div>
         <nav className="footer-navigation sm:ml-auto flex flex-wrap gap-4 items-center">
-          <Link className="footer-navigation-link hover:text-orange-500" href="/about">
+          <Link
+            className="footer-navigation-link hover:text-orange-500"
+            href="/about"
+          >
             About
           </Link>
-          <Link className="footer-navigation-link hover:text-orange-500" href="/blogs">
+          <Link
+            className="footer-navigation-link hover:text-orange-500"
+            href="/blogs"
+          >
             Blogs
           </Link>
-          <Link className="footer-navigation-link hover:text-orange-500" href="/microblogs">
+          <Link
+            className="footer-navigation-link hover:text-orange-500"
+            href="/microblogs"
+          >
             Microblogs
           </Link>
-          <Link className="footer-navigation-link hover:text-orange-500" href="/privacy">
+          <Link
+            className="footer-navigation-link hover:text-orange-500"
+            href="/privacy"
+          >
             Privacy Policy
           </Link>
-          <Link className="footer-navigation-link hover:text-orange-500" href="/disclaimer">
+          <Link
+            className="footer-navigation-link hover:text-orange-500"
+            href="/disclaimer"
+          >
             Terms of Service
           </Link>
-          <Link className="footer-navigation-link hover:text-orange-500" href="/sitemap-client">
+          <Link
+            className="footer-navigation-link hover:text-orange-500"
+            href="/sitemap-client"
+          >
             Sitemap
           </Link>
-          <Link className="footer-navigation-link hover:text-orange-500" href="/rss.xml">
+          <Link
+            className="footer-navigation-link hover:text-orange-500"
+            href="/rss.xml"
+          >
             RSS
           </Link>
           <Link
@@ -55,7 +76,7 @@ export function Footer() {
             Linktree Inzaghi&apos;s Group
           </Link>
           <Link
-            href="https://inzatech.netlify.app"
+            href="https://inzatech.poshaf.workers.dev"
             target="_blank"
             rel="noopener noreferrer"
             className="footer-external-link footer-inzatech-link font-semibold text-indigo-600 transition hover:text-indigo-400 dark:text-indigo-400 hover:text-indigo-700 hover:dark:text-indigo-300"
